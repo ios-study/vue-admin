@@ -12,7 +12,7 @@ const testPrReview = (data: any) => {
 };
 
 // 模拟传入未定义数据，引发 TypeError
-testPrReview(17);
+testPrReview({ user: { profile: { age: 17 } } });
 </script>
 <style lang="scss">
 .menu-2 {
