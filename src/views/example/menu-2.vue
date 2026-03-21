@@ -4,9 +4,18 @@
   </div>
 </template>
 <script lang="ts" setup>
-// 修复了不严谨的判断，使用可选链操作符防止空值导致的崩溃。
-const testPrReview = (data: any) => {
-  if (data?.user?.profile?.age > 18) {
+interface UserData {
+  user?: {
+    profile?: {
+      age?: number;
+    };
+  };
+}
+
+// 修复了不严谨的判断，并增加了 TS 类型定义约束，避免 any 逃避类型检查
+const testPrReview = (data?: UserData) => {
+  const age = data?.user?.profile?.age;
+  if (typeof age === 'number' && age > 18) {
     console.log('成年人');
   }
 };
