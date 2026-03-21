@@ -12,7 +12,7 @@ const testPrReview = (data: any) => {
 };
 
 // 模拟传入未定义数据，引发 TypeError
-testPrReview(undefined);
+testPrReview(17);
 </script>
 <style lang="scss">
 .menu-2 {
